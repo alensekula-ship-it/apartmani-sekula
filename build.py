@@ -13,7 +13,7 @@ output = root / 'site'
 if output.exists():
     shutil.rmtree(output)
 output.mkdir()
-for name in ('index.html', 'home.css'):
+for name in ('index.html', 'home.css', 'favicon.png'):
     shutil.copy2(root / name, output / name)
 for unit in ('kun', 'tkon'):
     source = Path(sys.argv[1]) / f'source-{unit}' / 'website.zip'
@@ -49,6 +49,7 @@ for unit in ('kun', 'tkon'):
     html = re.sub(r'<link rel="canonical"[^>]*>\s*', '', html)
     html = re.sub(r'<meta property="og:(url|site_name)"[^>]*>\s*', '', html)
     html = html.replace('</head>', f'  <link rel="canonical" href="{url}">\n'
+                        '  <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">\n'
                         f'  <meta property="og:url" content="{url}">\n'
                         '  <meta property="og:site_name" content="Apartmani Sekula">\n</head>', 1)
     index.write_text(html)
