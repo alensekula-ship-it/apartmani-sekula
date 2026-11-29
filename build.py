@@ -7,6 +7,7 @@ import json
 import re
 import zipfile
 from sekula_links import update_html, CSS
+from languages import build_languages
 
 root = Path(__file__).resolve().parent
 output = root / 'site'
@@ -70,12 +71,5 @@ for unit in ('kun', 'tkon'):
 (output / 'robots.txt').write_text(
     'User-agent: *\nAllow: /\n\nSitemap: https://apartmanisekula.com/sitemap.xml\n'
 )
-urls = ['https://apartmanisekula.com/', 'https://apartmanisekula.com/kun/',
-        'https://apartmanisekula.com/tkon/']
-(output / 'sitemap.xml').write_text(
-    '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)
-    + '</urlset>\n'
-)
+build_languages(root, output)
 (output / '.nojekyll').touch()

@@ -1,0 +1,47 @@
+.language-picker {
+  position: relative;
+  color: #082a4a;
+  font: 700 0.925rem/1.4 Arial, Helvetica, sans-serif;
+}
+.language-picker summary {
+  cursor: pointer;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #c99342;
+  border-radius: 0.5rem;
+  background: #fffaf2;
+  white-space: nowrap;
+}
+.language-picker ul {
+  list-style: none;
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 60;
+  min-width: 9rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid #c99342;
+  border-radius: 0.5rem;
+  background: #fffaf2;
+  box-shadow: 0 0.4rem 1rem #082a4a25;
+}
+.language-picker li a {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  color: #082a4a;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+.language-picker li a[aria-current="page"],
+.language-picker li a:hover {
+  border: 0;
+  background: #f5e5c9;
+}
+@media (max-width: 720px) {
+  .top nav { order: 1; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .sekula-nav .sekula-brand { width: auto; }
+  .sekula-nav .sekula-links { order: 1; width: 100%; }
+}
