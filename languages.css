@@ -40,6 +40,7 @@
 }
 @media (max-width: 720px) {
   .top nav { order: 1; flex-wrap: wrap; }
+  .language-picker { margin-inline-start: auto; }
 }
 @media (max-width: 600px) {
   .sekula-nav .sekula-brand { width: auto; }

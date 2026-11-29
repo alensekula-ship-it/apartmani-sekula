@@ -97,7 +97,7 @@ def add_navigation(html, language, page):
         '</head>',
         '  <link rel="stylesheet" href="'
         + translate_path(page_path(language, page), '/languages.css')
-        + '">\n' + language_links + '</head>',
+        + '?v=20261129-2">\n' + language_links + '</head>',
         1,
     )
     end = '</nav>\n<!-- SEKULA NAV END -->' if page else '</header>'
